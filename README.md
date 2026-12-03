@@ -2,7 +2,7 @@
 
 > binds to `std::process:command`
 
-候选模块 **0.0.26** 需要正式 Calcit **0.58.0**；已发布的 0.0.25 对应 Calcit 0.57.0，0.0.24 对应 Calcit 0.53.0。请同步 CLI 并通过 Caps 安装，由 Caps 构建当前平台的原生库。已发布的 0.0.20 对应 Calcit 0.37.0。
+候选模块 **0.0.27** 需要正式 Calcit **0.58.1**；已发布的 0.0.26 对应 Calcit 0.58.0，0.0.25 对应 Calcit 0.57.0，0.0.24 对应 Calcit 0.53.0。请同步 CLI 并通过 Caps 安装，由 Caps 构建当前平台的原生库。已发布的 0.0.20 对应 Calcit 0.37.0。
 
 `run-command` 仍接收 String 命令名和变长 String 参数，返回 UTF-8 stdout，执行失败沿用原错误处理。原生库继续使用 C-safe buffer ABI v1，Cargo crate 版本仍为 0.0.13。
 
