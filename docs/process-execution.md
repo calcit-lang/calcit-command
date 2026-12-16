@@ -18,10 +18,10 @@ entry_for:
 
 # Process execution boundary
 
-`command.core/run-command` executes one child process synchronously and returns its UTF-8 stdout as `String`. The first argument is the executable name; remaining String arguments are passed directly without shell interpolation.
+`command.core/run-command` executes one child process synchronously and returns its UTF-8 stdout as `String`. The first argument is the executable name; the optional second argument (`Option (List String)`) passes remaining String arguments directly without shell interpolation.
 
 ```cirru.no-check
-command.core/run-command |git |rev-parse |HEAD
+command.core/run-command |git $ Some ([] |rev-parse |HEAD)
 ```
 
 The call raises when the process cannot start, exits unsuccessfully, or returns output that is not valid UTF-8. On a non-zero exit, stderr is included in the error message. It does not provide shell pipelines, environment overrides, a working-directory option, streaming output, timeout, or cancellation.
