@@ -11,12 +11,18 @@
     'command.core $ %{} 'FileEntry
       :defs $ {} $ 'run-command
         %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn run-command (name & args)
-            decode-map-as
-              &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_command) |run_command name & args
-              , 'String
+          :code $ quote $ defn run-command (name args)
+            let
+                argv $ match args
+                  (:none) ([] name)
+                  (:some xs) (prepend xs name)
+              decode-map-as
+                &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_command) |run_command & argv
+                , 'String
           :examples $ []
-          :schema $ quote $ Fn String (& String) (-> String)
+          :schema $ quote $ Fn String
+            Option $ List String
+            -> String
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns command.core
           :require $ command.util :refer $ get-dylib-path
