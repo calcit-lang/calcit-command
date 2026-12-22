@@ -3,63 +3,53 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |command
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'command.test/main!) (:mode :native) (:reload-fn 'command.test/reload!) (:target :native)
-      :feature-policy $ {}
+    {} (:init-fn 'command.test/main!) (:mode :native) (:reload-fn 'command.test/reload!) (:target :native)
       :modules $ []
-      :type-slots $ {}
   :files $ {}
     'command.args $ %{} 'FileEntry
       :defs $ {}
-        'CliParseError $ %{} 'CodeEntry (:doc |)
+        'CliParseError $ %{} 'CodeEntry
           :code $ quote $ defenum CliParseError (:unknown-flag String) (:missing-value String) (:unexpected-value String) (:unknown-subcommand String)
-          :examples $ []
           :schema $ quote EnumDef
-        'CliSpec $ %{} 'CodeEntry (:doc |)
+        'CliSpec $ %{} 'CodeEntry
           :code $ quote $ defstruct CliSpec (:name String) (:description String)
             :flags $ List FlagSpec
             :subcommands $ List SubcommandSpec
-          :examples $ []
           :schema $ quote StructDef
-        'FlagKind $ %{} 'CodeEntry (:doc |)
+        'FlagKind $ %{} 'CodeEntry
           :code $ quote $ defenum FlagKind (:bool) (:value)
-          :examples $ []
           :schema $ quote EnumDef
-        'FlagSpec $ %{} 'CodeEntry (:doc |)
+        'FlagSpec $ %{} 'CodeEntry
           :code $ quote $ defstruct FlagSpec (:name String)
             :short $ Option String
             :kind FlagKind
             :description String
-          :examples $ []
           :schema $ quote StructDef
-        'ParsedCommand $ %{} 'CodeEntry (:doc |)
+        'ParsedCommand $ %{} 'CodeEntry
           :code $ quote $ defstruct ParsedCommand
             :subcommand $ Option String
             :flags $ Map String Bool
             :options $ Map String String
             :positionals $ List String
             :help-requested Bool
-          :examples $ []
           :schema $ quote StructDef
-        'ShortStep $ %{} 'CodeEntry (:doc |)
+        'ShortStep $ %{} 'CodeEntry
           :code $ quote $ defstruct ShortStep
             :flags $ Map String Bool
             :options $ Map String String
             :help-requested Bool
             :next-idx Number
-          :examples $ []
           :schema $ quote StructDef
-        'SubcommandSpec $ %{} 'CodeEntry (:doc |)
+        'SubcommandSpec $ %{} 'CodeEntry
           :code $ quote $ defstruct SubcommandSpec (:name String) (:description String)
             :flags $ List FlagSpec
-          :examples $ []
           :schema $ quote StructDef
-        'bool-flag $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn bool-flag (name short description)
+        'bool-flag $ %{} 'CodeEntry $ :code
+          quote $ defn bool-flag (name short description)
             fn-type $ Fn String (Option String) String $ -> FlagSpec
             FlagSpec :name name :short short :kind (FlagKind :bool) :description description
-          :examples $ []
-        'find-long-flag $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn find-long-flag (flags name)
+        'find-long-flag $ %{} 'CodeEntry $ :code
+          quote $ defn find-long-flag (flags name)
             fn-type $ Fn (List FlagSpec) String $ -> (Option FlagSpec)
             let
                 total $ &list:count flags
@@ -71,9 +61,8 @@
                     = (:name flag) name
                     Some flag
                     recur $ &+ idx 1
-          :examples $ []
-        'find-short-flag $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn find-short-flag (flags short-name)
+        'find-short-flag $ %{} 'CodeEntry $ :code
+          quote $ defn find-short-flag (flags short-name)
             fn-type $ Fn (List FlagSpec) String $ -> (Option FlagSpec)
             let
                 total $ &list:count flags
@@ -87,9 +76,8 @@
                         recur $ &+ idx 1
                     (:none)
                       recur $ &+ idx 1
-          :examples $ []
-        'find-subcommand $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn find-subcommand (subcommands name)
+        'find-subcommand $ %{} 'CodeEntry $ :code
+          quote $ defn find-subcommand (subcommands name)
             fn-type $ Fn (List SubcommandSpec) String $ -> (Option SubcommandSpec)
             let
                 total $ &list:count subcommands
@@ -101,8 +89,7 @@
                     = (:name sub) name
                     Some sub
                     recur $ &+ idx 1
-          :examples $ []
-        'format-error $ %{} 'CodeEntry (:doc |)
+        'format-error $ %{} 'CodeEntry
           :code $ quote $ defn format-error (err)
             fn-type $ Fn CliParseError $ -> String
             match err
@@ -110,7 +97,6 @@
               (:missing-value flag) (&str:concat "|Missing value for flag: " flag)
               (:unexpected-value flag) (&str:concat "|Flag does not accept a value: --" flag)
               (:unknown-subcommand name) (&str:concat "|Unknown subcommand: " name)
-          :examples $ []
           :tests $ [] $ %{} 'TestEntry (:name |formats-all-variants)
             :code $ quote $ do
               assert=
@@ -125,8 +111,8 @@
               assert=
                 format-error $ CliParseError :unknown-subcommand |bad
                 , "|Unknown subcommand: bad"
-        'format-flag-line $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn format-flag-line (flag)
+        'format-flag-line $ %{} 'CodeEntry $ :code
+          quote $ defn format-flag-line (flag)
             fn-type $ Fn FlagSpec $ -> String
             let
                 short-prefix $ match (:short flag)
@@ -142,8 +128,7 @@
               if
                 &str:empty? $ :description flag
                 , left $ &str:concat (&str:concat left "|  ") (:description flag)
-          :examples $ []
-        'format-usage $ %{} 'CodeEntry (:doc |)
+        'format-usage $ %{} 'CodeEntry
           :code $ quote $ defn format-usage (spec)
             fn-type $ Fn CliSpec $ -> String
             let
@@ -177,7 +162,6 @@
                   append acc $ format-flag-line flag
                 lines5 $ append lines4 "|  -h, --help  Show help information"
               join-string lines5 $ char-from-code 10
-          :examples $ []
           :tests $ [] $ %{} 'TestEntry (:name |generates-help-text)
             :code $ quote $ let
                 empty-flags $ assert-type ([]) (List FlagSpec)
@@ -193,13 +177,12 @@
               assert= (&str:includes? text "|  -v, --verbose  Verbose logs") true
               assert= (&str:includes? text "|      --config <value>  Config file") true
               assert= (&str:includes? text "|  -h, --help  Show help information") true
-        'merge-flags $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn merge-flags (base extra)
+        'merge-flags $ %{} 'CodeEntry $ :code
+          quote $ defn merge-flags (base extra)
             fn-type $ Fn (List FlagSpec) (List FlagSpec)
               -> $ List FlagSpec
             foldl extra base $ fn (acc item) (append acc item)
-          :examples $ []
-        'parse-args $ %{} 'CodeEntry (:doc |)
+        'parse-args $ %{} 'CodeEntry
           :code $ quote $ defn parse-args (spec args)
             fn-type $ Fn CliSpec (List String)
               -> $ Result ParsedCommand CliParseError
@@ -285,7 +268,6 @@
                           (:none)
                             Result :err $ CliParseError :unknown-subcommand token
                       true $ recur (&+ idx 1) subcommand active-flags flags options (append positionals token) help-requested false
-          :examples $ []
           :tests $ []
             %{} 'TestEntry (:name |basic-flags-and-options)
               :code $ quote $ let
@@ -374,8 +356,8 @@
                 assert=
                   parse-args spec $ [] |deploy
                   Result :err $ CliParseError :unknown-subcommand |deploy
-        'parse-short-token $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn parse-short-token (active-flags args idx token flags options help-requested)
+        'parse-short-token $ %{} 'CodeEntry $ :code
+          quote $ defn parse-short-token (active-flags args idx token flags options help-requested)
             fn-type $ Fn (List FlagSpec) (List String) Number String (Map String Bool) (Map String String) Bool $ -> (Result ShortStep CliParseError)
             let
                 total $ &list:count args
@@ -434,27 +416,24 @@
                                       Result :err $ CliParseError :missing-value $ &str:concat |- ch
                             (:none)
                               Result :err $ CliParseError :unknown-flag $ &str:concat |- ch
-          :examples $ []
-        'value-flag $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn value-flag (name short description)
+        'value-flag $ %{} 'CodeEntry $ :code
+          quote $ defn value-flag (name short description)
             fn-type $ Fn String (Option String) String $ -> FlagSpec
             FlagSpec :name name :short short :kind (FlagKind :value) :description description
-          :examples $ []
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns command.args
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns command.args
     'command.cli $ %{} 'FileEntry
       :defs $ {} $ 'parse-current-args
-        %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn parse-current-args (spec)
+        %{} 'CodeEntry $ :code $ quote
+          defn parse-current-args (spec)
             fn-type $ Fn CliSpec $ -> (Result ParsedCommand CliParseError)
             parse-args spec $ rest $ get-args
-          :examples $ []
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns command.cli
-          :require $ command.args :refer $ CliSpec ParsedCommand CliParseError parse-args
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns command.cli $ :require
+          command.args :refer $ CliSpec ParsedCommand CliParseError parse-args
     'command.core $ %{} 'FileEntry
       :defs $ {} $ 'run-command
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn run-command (name args)
             let
                 argv $ match args
@@ -463,52 +442,44 @@
               decode-map-as
                 &call-dylib-edn (get-dylib-path |/dylibs/libcalcit_command) |run_command & argv
                 , 'String
-          :examples $ []
           :schema $ quote $ Fn String
             Option $ List String
             -> String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns command.core
-          :require $ command.util :refer $ get-dylib-path
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns command.core $ :require
+          command.util :refer $ get-dylib-path
     'command.test $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (run-tests)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'run-tests $ %{} 'CodeEntry (:doc |)
+        'run-tests $ %{} 'CodeEntry
           :code $ quote $ defn run-tests () (println "|%%%% test for lib") (println calcit-filename calcit-dirname)
             println $ run-command |ls
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns command.test
-          :require
-            command.core :refer $ run-command
-            command.$meta :refer $ calcit-dirname calcit-filename
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns command.test $ :require
+          command.core :refer $ run-command
+          command.$meta :refer $ calcit-dirname calcit-filename
     'command.util $ %{} 'FileEntry
       :defs $ {}
-        'get-dylib-ext $ %{} 'CodeEntry (:doc |)
+        'get-dylib-ext $ %{} 'CodeEntry
           :code $ quote $ defmacro get-dylib-ext ()
             match (&get-os) (:macos |.dylib) (:windows |.dll) (_ |.so)
-          :examples $ []
           :schema $ quote $ Macro
             -> $ Expr String
             :capabilities :platform-read
-        'get-dylib-path $ %{} 'CodeEntry (:doc |)
+        'get-dylib-path $ %{} 'CodeEntry
           :code $ quote $ defn get-dylib-path (p)
             str (or-current-path calcit-dirname) p $ get-dylib-ext
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-        'or-current-path $ %{} 'CodeEntry (:doc |)
+        'or-current-path $ %{} 'CodeEntry
           :code $ quote $ defn or-current-path (p)
             if (blank? p) |. p
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns command.util
-          :require $ command.$meta :refer $ calcit-dirname
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns command.util $ :require
+          command.$meta :refer $ calcit-dirname
