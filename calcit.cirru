@@ -3,7 +3,7 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |command
   :entries $ {} $ :default
-    {} (:init-fn 'command.test/main!) (:mode :native) (:reload-fn 'command.test/reload!) (:target :native)
+    {} (:init-fn 'command.test/main!) (:reload-fn 'command.test/reload!) (:target :native)
       :modules $ []
   :files $ {}
     'command.args $ %{} 'FileEntry
@@ -424,10 +424,22 @@
         quote $ ns command.args
     'command.cli $ %{} 'FileEntry
       :defs $ {} $ 'parse-current-args
-        %{} 'CodeEntry $ :code $ quote
-          defn parse-current-args (spec)
-            fn-type $ Fn CliSpec $ -> (Result ParsedCommand CliParseError)
+        %{} 'CodeEntry
+          :doc "|Parse current CLI arguments from (rest (get-args)) against a CliSpec."
+          :code $ quote $ defn parse-current-args (spec)
             parse-args spec $ rest $ get-args
+          :schema $ quote $ Fn CliSpec
+            -> $ Result ParsedCommand CliParseError
+            :features :io
+          :tests $ [] $ %{} 'TestEntry (:name |returns-typed-result)
+            :code $ quote $ let
+                flags $ [] $ command.args/bool-flag |require-match None "|Test runner flag"
+                subs $ assert-type ([]) (List command.args/SubcommandSpec)
+                spec $ CliSpec :name |cli-test :description "|Test spec" :flags flags :subcommands subs
+                res $ parse-current-args spec
+              assert-type res $ Result ParsedCommand CliParseError
+              assert= true $ or (.ok? res) (.err? res)
+            :tags $ #{} :unit
       :ns $ %{} 'NsEntry $ :code
         quote $ ns command.cli $ :require
           command.args :refer $ CliSpec ParsedCommand CliParseError parse-args
