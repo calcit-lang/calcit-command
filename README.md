@@ -2,6 +2,8 @@
 
 > binds to `std::process:command` and provides a portable Static Core CLI argument parser (`command.args`)
 
+在 [Calcit Viewer](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/calcit-command) 中在线浏览 `calcit.cirru` 源码。
+
 当前源码面向 Calcit **0.78.0**（`deps.cirru` 声明模块版本 **0.1.1**），提供 100% 纯 Static Core 的跨后端 CLI 参数解析器 `command.args`（Native / JS / WASM 通用）与基于核心 `get-args` 的显式 `:schema` 入口辅助 `command.cli/parse-current-args`（兼容 Native 脚本与 WASI）。历史正式版 **0.1.0** 配对 Calcit **0.76.1**，**0.0.33** 配对正式 Calcit **0.66.0**；已发布的 0.0.32 对应预发布 Calcit 0.66.0-rc.1，已发布的 0.0.31 对应预发布 Calcit 0.65.0-rc.1，已发布的 0.0.30 对应正式 Calcit 0.64.0，已发布的 0.0.29 对应预发布 Calcit 0.62.0-alpha.5，已发布的 0.0.28 对应 Calcit 0.58.2，已发布的 0.0.27 对应 Calcit 0.58.1，已发布的 0.0.26 对应 Calcit 0.58.0，0.0.25 对应 Calcit 0.57.0，0.0.24 对应 Calcit 0.53.0。请同步 CLI 并通过 Caps 安装，由 Caps 构建当前平台的原生库。已发布的 0.0.20 对应 Calcit 0.37.0。
 
 `run-command` 接收 String 命令名和可选 `Option (List String)` 参数列表（不再使用已在 Calcit 0.65.0 移除的用户变长 `& args`），返回 UTF-8 stdout，执行失败沿用原错误处理。原生库继续使用 C-safe buffer ABI v1，Cargo crate 版本仍为 0.0.13。
